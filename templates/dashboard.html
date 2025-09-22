@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard - AcadVault{% endblock %}
+
+{% block content %}
+<div class="dashboard-header" style="margin-bottom: 30px;">
+    <h1>Student Dashboard</h1>
+    <p>Welcome back, {{ user.get_full_name|default:user.username }}! Here's your activity summary.</p>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Stats Panel -->
+    <div class="card stats-panel">
+        <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
+        <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+            <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(67, 97, 238, 0.05); border-radius: 10px;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(76, 201, 240, 0.1); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-check-circle" style="color: var(--success); font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-size: 24px; font-weight: bold; color: var(--secondary);">42</div>
+                    <div style="color: var(--gray);">Approved Activities</div>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(67, 97, 238, 0.05); border-radius: 10px;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(249, 199, 79, 0.1); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-clock" style="color: var(--warning); font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-size: 24px; font-weight: bold; color: var(--secondary);">5</div>
+                    <div style="color: var(--gray);">Pending Approvals</div>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(67, 97, 238, 0.05); border-radius: 10px;">
+                <div style="width: 50px; height: 50px; border-radius: 50%; background: rgba(247, 37, 133, 0.1); display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-medal" style="color: var(--accent); font-size: 20px;"></i>
+                </div>
+                <div>
+                    <div style="font-size: 24px; font-weight: bold; color: var(--secondary);">18</div>
+                    <div style="color: var(--gray);">Skills Validated</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart Panel -->
+    <div class="card chart-panel">
+        <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 20px;">
+            <h3><i class="fas fa-chart-radar"></i> Skill Progress</h3>
+            <button class="btn">View Details</button>
+        </div>
+        <canvas id="skillChart" height="200"></canvas>
+    </div>
+
+    <!-- Activities Panel -->
+    <div class="card activities-panel">
+        <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 20px;">
+            <h3><i class="fas fa-history"></i> Recent Activities</h3>
+            <a href="#" class="btn btn-accent"><i class="fas fa-plus"></i> Add Activity</a>
+        </div>
+        
+        <div class="activity-list">
+            <div class="activity-item">
+                <div class="activity-info">
+                    <div class="activity-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div>
+                        <h4>Hackathon 2023</h4>
+                        <p>Participated in national level coding competition</p>
+                        <small>October 15, 2023</small>
+                    </div>
+                </div>
+                <div class="status-badge status-approved">Approved</div>
+            </div>
+            
+            <div class="activity-item">
+                <div class="activity-info">
+                    <div class="activity-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div>
+                        <h4>AI Workshop</h4>
+                        <p>Completed 2-day workshop on Artificial Intelligence</p>
+                        <small>October 10, 2023</small>
+                    </div>
+                </div>
+                <div class="status-badge status-approved">Approved</div>
+            </div>
+            
+            <div class="activity-item">
+                <div class="activity-info">
+                    <div class="activity-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div>
+                        <h4>Community Service</h4>
+                        <p>Volunteered at local community center</p>
+                        <small>October 5, 2023</small>
+                    </div>
+                </div>
+                <div class="status-badge status-pending">Pending</div>
+            </div>
+            
+            <div class="activity-item">
+                <div class="activity-info">
+                    <div class="activity-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <h4>Research Paper Publication</h4>
+                        <p>Published paper on machine learning applications</p>
+                        <small>September 28, 2023</small>
+                    </div>
+                </div>
+                <div class="status-badge status-approved">Approved</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- API Integration Section -->
+<div style="margin-top: 40px;">
+    <div class="card">
+        <h3><i class="fas fa-plug"></i> API Integration Status</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+            <div style="text-align: center; padding: 20px; background: rgba(67, 97, 238, 0.05); border-radius: 10px;">
+                <i class="fas fa-database" style="font-size: 30px; color: var(--primary);"></i>
+                <div style="margin-top: 10px; font-weight: bold;">Django Backend</div>
+                <div style="color: var(--success);">✅ Connected</div>
+            </div>
+            
+            <div style="text-align: center; padding: 20px; background: rgba(67, 97, 238, 0.05); border-radius: 10px;">
+                <i class="fas fa-cloud" style="font-size: 30px; color: var(--primary);"></i>
+                <div style="margin-top: 10px; font-weight: bold;">Supabase DB</div>
+                <div style="color: var(--success);">✅ Connected</div>
+            </div>
+            
+            <div style="text-align: center; padding: 20px; background: rgba(67, 97, 238, 0.05); border-radius: 10px;">
+                <i class="fas fa-mobile-alt" style="font-size: 30px; color: var(--primary);"></i>
+                <div style="margin-top: 10px; font-weight: bold;">Responsive Design</div>
+                <div style="color: var(--success);">✅ Ready</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

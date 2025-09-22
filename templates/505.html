@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error - AcadVault{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 20px;">
+    <h1 style="font-size: 100px; color: var(--accent); margin-bottom: 20px;">500</h1>
+    <h2>Server Error</h2>
+    <p>Something went wrong on our end. Please try again later.</p>
+    <a href="{% url 'dashboard' %}" class="btn">Go to Dashboard</a>
+</div>
+{% endblock %}
